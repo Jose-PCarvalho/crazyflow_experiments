@@ -194,7 +194,7 @@ class FigureEightEnv(DroneEnv):
             append_fn(sim.reset_pipeline, dr.build_randomize_mass_fn(ranges.mass))
             append_fn(sim.reset_pipeline, dr.build_randomize_inertia_fn(ranges.inertia))
             append_fn(
-                sim.reset_pipeline, dr.build_randomize_rotor_dynamics_fn(ranges.rotor_dynamics)
+sim.reset_pipeline, dr.build_randomize_rotor_dynamics_fn(ranges.rotor_dynamics)
             )
             append_fn(sim.reset_pipeline, dr.build_randomize_thrust_curve_fn(ranges.thrust_curve))
             append_fn(sim.reset_pipeline, dr.build_randomize_torque_curve_fn(ranges.torque_curve))
@@ -234,9 +234,9 @@ class FigureEightEnv(DroneEnv):
         observation_space = batch_space(single_observation_space, sim.n_worlds)
 
         # Build jittable functions
-        def _sanitize_action(action: Array, low: Array, high: Array) -> Array:
+        def _sanitize_action(action, low, high):
             action = jp.clip(action, low, high)
-            return jp.array(action, device=jax_device).reshape((num_envs, 1, -1))
+            return action.reshape((num_envs, 1, -1))
 
         def _aux_obs(
             trajectories: Array, steps: Array, pos: Array, sample_offsets: Array

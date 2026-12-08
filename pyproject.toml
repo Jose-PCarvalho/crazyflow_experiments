@@ -388,7 +388,7 @@ docstring-code-format = true
 docstring-code-line-length = "dynamic"
 
 [tool.pixi.feature.brax.pypi-dependencies]
-brax = "==0.14.2"
+brax = { git = "https://github.com/google/brax.git", rev = "303d89df" }
 mujoco = "==3.3.7"
 mujoco-mjx = "==3.3.7"
 jax = "==0.11.0"
